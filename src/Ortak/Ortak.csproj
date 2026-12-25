@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Ortak</RootNamespace>
+    <AssemblyName>Ortak</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Arayuz\d9.png" LogicalName="Ortak.d9.png" />
+    <EmbeddedResource Include="Arayuz\d9-kucuk.png" LogicalName="Ortak.d9-kucuk.png" />
+  </ItemGroup>
+</Project>

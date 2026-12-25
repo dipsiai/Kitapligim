@@ -1,0 +1,10 @@
+artifacts/
+cikti/
+dist/
+bin/
+obj/
+.vs/
+*.user
+.DS_Store
+# Kişisel derleme yardımcısı (uzak makineye bağlanır)
+tools/

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Kitapligim</RootNamespace>
+    <AssemblyName>Kitapligim</AssemblyName>
+    <AssemblyTitle>Kitaplığım</AssemblyTitle>
+    <ApplicationIcon Condition="Exists('simge.ico')">simge.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ortak\Ortak.csproj" />
+    <ProjectReference Include="..\PdfCekirdek\PdfCekirdek.csproj" />
+  </ItemGroup>
+</Project>

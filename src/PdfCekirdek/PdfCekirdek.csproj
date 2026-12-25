@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>PdfCekirdek</RootNamespace>
+    <AssemblyName>PdfCekirdek</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- PdfPig (Apache-2.0): PDF'ten metin çıkarır. Microsoft.Data.Sqlite (MIT): arama dizini (SQLite FTS5). -->
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <ProjectReference Include="..\Ortak\Ortak.csproj" />
+  </ItemGroup>
+</Project>

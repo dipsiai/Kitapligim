@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- bin/obj kaynak ağacının dışında dursun: PC'ye eşitlerken kaynak klasörleri silinip yeniden açılıyor -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+    <Version>1.0.0</Version>
+    <Product>Dosya Araçları</Product>
+    <Company>Dipsi9 Studio</Company>
+    <Authors>Dipsi9 Studio</Authors>
+    <Copyright>© 2026 Dipsi9 Studio</Copyright>
+    <NeutralLanguage>tr</NeutralLanguage>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

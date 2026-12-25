@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Testler</RootNamespace>
+    <AssemblyName>Testler</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ortak\Ortak.csproj" />
+    <ProjectReference Include="..\..\src\PdfCekirdek\PdfCekirdek.csproj" />
+  </ItemGroup>
+</Project>

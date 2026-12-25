@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ortak/Ortak.csproj" />
+    <Project Path="src/PdfCekirdek/PdfCekirdek.csproj" />
+    <Project Path="src/KopyaBulucu/KopyaBulucu.csproj" />
+    <Project Path="src/Kitapligim/Kitapligim.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Testler/Testler.csproj" />
+  </Folder>
+</Solution>
