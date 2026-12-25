@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using Ortak;
+#if KITAPLIK
 using PdfCekirdek;
+#endif
 
 namespace Testler;
 
@@ -23,7 +25,9 @@ internal static class RealRun
         Console.WriteLine("Disk türleri: " + string.Join("  ", roots.Select(r => $"{r} {(DriveKind.IsSolidState(r) ? "SSD" : "HDD/bilinmiyor")} ×{DriveKind.Readers(r, true)}/{DriveKind.Readers(r, false)}")));
         if (limitSeconds <= 0) return 0;
         if (steps is "" or "kopya") Duplicates(dataDir, settings, roots, limitSeconds);
+#if KITAPLIK
         if (steps is "" or "pdf") Pdfs(dataDir, settings, roots, limitSeconds);
+#endif
         return 0;
     }
 
@@ -79,6 +83,7 @@ internal static class RealRun
         Console.WriteLine($"Okuma hatası: {Bicim.Sayi(Interlocked.Read(ref st.Errors))}; önbellekten: {Bicim.Sayi(Interlocked.Read(ref st.CacheHits))}");
     }
 
+#if KITAPLIK
     private static void Pdfs(string dataDir, ScanSettings settings, List<string> roots, int limitSeconds)
     {
         Console.WriteLine();
@@ -124,4 +129,5 @@ internal static class RealRun
         }
         Console.WriteLine($"Dizin dosyası: {Bicim.Boyut(new FileInfo(Path.Combine(dataDir, "dizin.db")).Length)}");
     }
+#endif
 }

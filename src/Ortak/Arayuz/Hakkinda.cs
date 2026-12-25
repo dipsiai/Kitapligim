@@ -8,7 +8,8 @@ namespace Ortak.Arayuz;
 public static class AppInfo
 {
     public const string Studio = "Dipsi9 Studio";
-    public const string RepoUrl = "https://github.com/dipsiai/DosyaAraclari";
+    /// <summary>Programın kaynak kodunun durduğu depo; her program açılışta kendininkini yazar.</summary>
+    public static string RepoUrl { get; set; } = "https://github.com/dipsiai";
     public const string SiteUrl = "https://dipsiai.github.io";
 
     private static Image? _logo, _logoSmall;

@@ -1,10 +1,12 @@
 using System.Text;
 using Ortak;
+#if KITAPLIK
 using PdfCekirdek;
 using UglyToad.PdfPig.Content;
 using UglyToad.PdfPig.Core;
 using UglyToad.PdfPig.Fonts.Standard14Fonts;
 using UglyToad.PdfPig.Writer;
+#endif
 
 namespace Testler;
 
@@ -33,12 +35,14 @@ internal static class Program
         }
         if (args.Length >= 2 && args[0] == "gercek")
             return RealRun.Run(args[1], args.Length > 2 ? int.Parse(args[2]) : 120, args.Length > 3 ? args[3] : "");
+#if KITAPLIK
         if (args.Length == 2 && args[0] == "ornek")
         {
             MakeSamples(args[1]);
-            Console.WriteLine("Örnek PDF'ler yazıldı: " + args[1]);
+            Console.WriteLine("Örnek belgeler yazıldı: " + args[1]);
             return 0;
         }
+#endif
         string filter = args.Length > 0 ? args[0] : "";
         _tmp = Path.Combine(Path.GetTempPath(), "dosya-araclari-test-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(_tmp);
@@ -54,12 +58,14 @@ internal static class Program
                 ("kopya: önbellek ve değişen dosya", DuplicateCache),
                 ("kabuk: geri dönüşüm kutusu", RecycleBin),
                 ("kabuk: dosya kimliği", FileIdentity),
+#if KITAPLIK
                 ("metin: sadeleştirme", Folding),
                 ("metin: sorgu ve alıntı", QueryAndSnippet),
                 ("benzerlik: kümeler", SimilarityClusters),
                 ("pdf: dizin ve arama", PdfSearch),
                 ("pdf: gruplar, taşıma, eşitleme", PdfOrganize),
                 ("belge: Word, Excel, PowerPoint, metin", OfficeDocs),
+#endif
                 ("arayüz: tekerlekle yumuşak kaydırma", WheelGlide),
             };
             foreach (var (name, body) in tests)
@@ -335,6 +341,7 @@ internal static class Program
 
     // ---------------------------------------------------------------- metin
 
+#if KITAPLIK
     private static void Folding()
     {
         Eq("isik ilik istanbul cgosu cgosu", TextFold.Fold("IŞIK Ilık İstanbul ÇĞÖŞÜ çğöşü"), "Türkçe harfler");
@@ -617,6 +624,8 @@ internal static class Program
         Eq(7, lib.Snapshot().Count, "yeniden açılan tür geri gelir");
     }
 
+#endif
+
     private sealed class Line : Ortak.Arayuz.ListRow
     {
         public int N;
@@ -658,6 +667,7 @@ internal static class Program
         form.Close();
     }
 
+#if KITAPLIK
     private static void PdfSearch()
     {
         string root = MakeLibraryTree("pdf1");
@@ -789,4 +799,5 @@ internal static class Program
         Check(File.Exists(lib.Get(subat)!.Path), "grup silinince dosya silinmez");
         lib.Dispose();
     }
+#endif
 }

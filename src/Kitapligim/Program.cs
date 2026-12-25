@@ -20,6 +20,7 @@ internal static class Program
     private static void Main(string[] args)
     {
         Ui.Init(AppName);
+        AppInfo.RepoUrl = "https://github.com/dipsiai/Kitapligim";
         string? dataOverride = Ui.Args(args, "--veri").FirstOrDefault();
         if (dataOverride == null) AdoptOldData();
         string dataDir = JsonStore.DataDir("Kitapligim", dataOverride);

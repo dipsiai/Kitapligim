@@ -3,9 +3,12 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>Testler</RootNamespace>
     <AssemblyName>Testler</AssemblyName>
+    <!-- Belge okuma çekirdeği yalnızca Kitaplığım deposunda vardır; yoksa o denemeler derlenmez. -->
+    <HasLibrary Condition="Exists('..\..\src\PdfCekirdek\PdfCekirdek.csproj')">true</HasLibrary>
+    <DefineConstants Condition="'$(HasLibrary)' == 'true'">$(DefineConstants);KITAPLIK</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Ortak\Ortak.csproj" />
-    <ProjectReference Include="..\..\src\PdfCekirdek\PdfCekirdek.csproj" />
+    <ProjectReference Include="..\..\src\PdfCekirdek\PdfCekirdek.csproj" Condition="'$(HasLibrary)' == 'true'" />
   </ItemGroup>
 </Project>

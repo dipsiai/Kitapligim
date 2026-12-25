@@ -1,31 +1,16 @@
-# Dosya Araçları
+# Kitaplığım
 
-Windows için iki küçük, ücretsiz ve açık kaynak program. İkisi de kurulum istemez, internete hiçbir veri göndermez.
+Windows için ücretsiz ve açık kaynak bir araç: bilgisayarınızdaki belgeleri bulur, içlerini okur ve aranabilir
+bir kitaplık oluşturur. Kurulum istemez, internete hiçbir veri göndermez.
 
-| Kopya Bulucu | Kitaplığım |
-| --- | --- |
-| ![Kopya Bulucu](ekran-goruntuleri/kopya-bulucu.png) | ![Kitaplığım](ekran-goruntuleri/kitapligim-arama.png) |
+![Kitaplığım](ekran-goruntuleri/kitapligim-arama.png)
 
 ## İndirme
 
-Hazır `.exe` dosyaları [Sürümler](https://github.com/dipsiai/DosyaAraclari/releases) sayfasındadır.
-Çalışmaları için bilgisayarda **[.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)** kurulu olmalıdır.
+Hazır `Kitapligim.exe` dosyası [Sürümler](https://github.com/dipsiai/Kitapligim/releases) sayfasındadır.
+Çalışması için bilgisayarda **[.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)** kurulu olmalıdır.
 
-## Kopya Bulucu (`KopyaBulucu.exe`)
-
-Açılınca seçili yerleri tarar ve içeriği birebir aynı olan dosyaları gruplar hâlinde gösterir.
-
-- **Taranacak yerler:** bütün sabit diskler işaretli gelir; klasör eklenip çıkarılabilir.
-- **Atlanacaklar:** sistem klasörleri (`Windows`, `Program Files`, `AppData`…), gizli dosyalar ve program
-  önbellekleri (`node_modules`, `.git`, Unity `Library`…) varsayılan olarak atlanır.
-- Dosyalar önce boyuta, sonra içeriğin başına ve sonuna, en son tamamına bakılarak karşılaştırılır;
-  adları farklı olsa da içeriği aynı olanlar bulunur.
-- İlk tarama uzun sürebilir. Hesaplanan özetler saklandığı için sonraki taramalar çok daha hızlıdır.
-- Silme her zaman **Geri Dönüşüm Kutusu**'na taşır ve bir grubun bütün kopyalarını silmeye izin vermez.
-
-## Kitaplığım (`Kitapligim.exe`)
-
-Bilgisayardaki belgeleri bulur, içlerini okur ve aranabilir bir kitaplık oluşturur.
+## Neler yapar?
 
 - **Okunacak türler:** başlangıçta yalnızca PDF. Ayarlar'dan Word (`.docx`), Excel (`.xlsx`),
   PowerPoint (`.pptx`) ve düz metin (`.txt`, `.md`) eklenebilir. Eski `.doc`, `.xls`, `.ppt` dosyaları okunmaz.
@@ -36,19 +21,18 @@ Bilgisayardaki belgeleri bulur, içlerini okur ve aranabilir bir kitaplık oluş
 - **Gruplar:** belgeler yerlerinden oynatılmadan adlandırılmış gruplara konabilir.
 - **Taşı…:** seçili belgeler (ya da bir grubun tamamı) verilen klasöre taşınır; klasör yoksa oluşturulur.
   Son taşıma geri alınabilir.
+- Sistem klasörleri, gizli dosyalar ve program önbellekleri varsayılan olarak taranmaz.
 - Taranmış (yalnızca resimden oluşan) PDF'lerin içinde arama yapılamaz; bunlar "Sorunlu dosyalar" altında görünür.
+
+| Benzer içerikler | Ayarlar |
+| --- | --- |
+| ![Benzer içerikler](ekran-goruntuleri/kitapligim-benzer.png) | ![Ayarlar](ekran-goruntuleri/kitapligim-ayarlar.png) |
 
 ## Veriler nerede durur?
 
-| Program | Klasör | İçinde |
-| --- | --- | --- |
-| Kopya Bulucu | `%LOCALAPPDATA%\KopyaBulucu` | ayarlar, dosya özetleri önbelleği |
-| Kitaplığım | `%LOCALAPPDATA%\Kitapligim` | ayarlar, arama dizini, gruplar |
-
-Programlar ilk açılışta bu klasörü gösterir. Kapladığı yer programın içinden görülür ve temizlenir:
-Kopya Bulucu'da sağ üstteki **Veriler**, Kitaplığım'da **Ayarlar › Program verileri**.
-Kitaplığım'ın arama dizini belgelerin metnini de sakladığı için büyüyebilir
-(yaklaşık 9 bin PDF, 20 GB için 1,4 GB). Temizlemek dosyalarınıza dokunmaz.
+Ayarlar, arama dizini ve gruplar `%LOCALAPPDATA%\Kitapligim` klasöründedir. Program ilk açılışta bu klasörü
+gösterir; kapladığı yer **Ayarlar › Program verileri** altında görülür ve temizlenir. Dizin belgelerin metnini de
+sakladığı için büyüyebilir (yaklaşık 9 bin PDF, 20 GB için 1,4 GB). Temizlemek dosyalarınıza dokunmaz.
 
 Programı tamamen kaldırmak için bu klasörü ve `.exe` dosyasını silmek yeterlidir.
 
@@ -58,15 +42,14 @@ Programı tamamen kaldırmak için bu klasörü ve `.exe` dosyasını silmek yet
 
 ```
 dotnet run --project tests\Testler -c Release
-dotnet publish src\KopyaBulucu -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o cikti
 dotnet publish src\Kitapligim -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o cikti
 ```
 
 | Klasör | İçinde |
 | --- | --- |
-| `src/Ortak` | iki programın ortak kodu: dosya gezme, tarama süzgeci, kopya bulma, arayüz denetimleri |
+| `src/Ortak` | dosya gezme, tarama süzgeci, arayüz denetimleri ([Kopya Bulucu](https://github.com/dipsiai/KopyaBulucu) ile ortak) |
 | `src/PdfCekirdek` | belge okuma, arama dizini (SQLite FTS5), benzerlik hesabı |
-| `src/KopyaBulucu`, `src/Kitapligim` | programların pencereleri |
+| `src/Kitapligim` | programın pencereleri |
 | `tests/Testler` | denemeler |
 
 ## Kullanılan kütüphaneler
@@ -76,4 +59,4 @@ dotnet publish src\Kitapligim -c Release -r win-x64 --self-contained false -p:Pu
 
 ## Lisans
 
-[MIT](LICENSE) · © 2026 [Dipsi9 Studio](https://dipsiai.github.io)
+[MIT](LICENSE) · © 2026 [Dipsi9 Studio](https://dipsiai.github.io) · Kardeş program: [Kopya Bulucu](https://github.com/dipsiai/KopyaBulucu)
